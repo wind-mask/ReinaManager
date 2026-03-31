@@ -1,52 +1,47 @@
 import { GameMetadataSession } from "@/metadata/data/gameMetadataService";
-import type {
-	MetadataRequestContext,
-	NetworkRequestContext,
-} from "@/metadata/sourceAdapter";
+import type { MetadataRequestContext, NetworkRequestContext } from "@/metadata/sourceAdapter";
 import { useStore } from "@/store/appStore";
 import { withSourceMetadataAuth } from "./metadataAuth";
 
-export function getNetworkRequestContext(
-	signal?: AbortSignal,
-): NetworkRequestContext {
-	return {
-		signal,
-	};
+export function getNetworkRequestContext(signal?: AbortSignal): NetworkRequestContext {
+  return {
+    signal,
+  };
 }
 
 export function getMetadataRequestContext(
-	options: {
-		bgmToken?: string;
-		hikarinagiToken?: string;
-		nextmoeToken?: string;
-		nextmoeUserId?: string;
-		signal?: AbortSignal;
-	} = {},
+  options: {
+    bgmToken?: string;
+    hikarinagiToken?: string;
+    nextmoeToken?: string;
+    nextmoeUserId?: string;
+    signal?: AbortSignal;
+  } = {},
 ): MetadataRequestContext {
-	const state = useStore.getState();
-	return {
-		signal: options.signal,
-		bgmToken: options.bgmToken,
-		hikarinagiToken: options.hikarinagiToken,
-		nextmoeToken: options.nextmoeToken,
-		nextmoeUserId: options.nextmoeUserId,
-		autoExpandSources: [
-			...(state.kunAutoExpand ? ["kun" as const] : []),
-			...(state.hikarinagiAutoExpand ? ["hikarinagi" as const] : []),
-		],
-		mixedEnabledSources: [...state.mixedEnabledSources],
-		authenticateSource: withSourceMetadataAuth,
-	};
+  const state = useStore.getState();
+  return {
+    signal: options.signal,
+    bgmToken: options.bgmToken,
+    hikarinagiToken: options.hikarinagiToken,
+    nextmoeToken: options.nextmoeToken,
+    nextmoeUserId: options.nextmoeUserId,
+    autoExpandSources: [
+      ...(state.kunAutoExpand ? ["kun" as const] : []),
+      ...(state.hikarinagiAutoExpand ? ["hikarinagi" as const] : []),
+    ],
+    mixedEnabledSources: [...state.mixedEnabledSources],
+    authenticateSource: withSourceMetadataAuth,
+  };
 }
 
 export function createMetadataSession(
-	options: {
-		bgmToken?: string;
-		hikarinagiToken?: string;
-		nextmoeToken?: string;
-		nextmoeUserId?: string;
-		signal?: AbortSignal;
-	} = {},
+  options: {
+    bgmToken?: string;
+    hikarinagiToken?: string;
+    nextmoeToken?: string;
+    nextmoeUserId?: string;
+    signal?: AbortSignal;
+  } = {},
 ): GameMetadataSession {
-	return new GameMetadataSession(getMetadataRequestContext(options));
+  return new GameMetadataSession(getMetadataRequestContext(options));
 }

@@ -13,7 +13,7 @@
 
 开发时间统计自 v0.9.0 版本起
 
-<p align="center"><a href="./README.md">English</a>|中文|<a href="./README.zh_TW.md">繁體中文</a>|<a href="./README.ja_JP.md">日本語</a></p>
+<p align="center"><a href="./README.en_US.md">English</a>|中文|<a href="./README.zh_TW.md">繁體中文</a>|<a href="./README.ja_JP.md">日本語</a></p>
 
 <h5>一个轻量级的 Galgame / 视觉小说管理工具，正在开发中...</h5>
 
@@ -100,10 +100,10 @@
    pnpm tauri build
    ```
 
-
-
 ## 赞助
+
 如果你觉得这个项目好用，并希望支持项目的开发，可以考虑赞助。非常感谢每个支持者！
+
 - [Sponsor link](https://huoshen80.top/233.html)
 
 ## 感谢

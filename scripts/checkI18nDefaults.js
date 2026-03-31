@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import * as is from "typescript/unstable/ast/is";
-import { API } from "typescript/unstable/sync";
+import * as is from "typescript/ast/is";
+import { API } from "typescript/sync";
 
 const projectRoot = process.cwd();
 const sourceRoot = path.join(projectRoot, "src");
@@ -278,7 +278,7 @@ function printIssues(issues) {
 
 const locale = readJson(localePath);
 const api = new API();
-const snapshot = api.updateSnapshot({
+const snapshot = api.createSnapshot({
 	openProjects: [tsconfigPath],
 });
 const project = snapshot.getProjects()[0];

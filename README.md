@@ -9,19 +9,44 @@
 
 ![Status](https://img.shields.io/badge/status-active-brightgreen) ![Stage](https://img.shields.io/badge/stage-beta-blue) ![Build Status](https://github.com/huoshen80/ReinaManager/actions/workflows/build.yml/badge.svg) ![Release](https://img.shields.io/github/v/release/huoshen80/ReinaManager) ![Downloads](https://img.shields.io/github/downloads/huoshen80/ReinaManager/total)
 
-[![QQ Group](https://img.shields.io/badge/QQ%20Group-556984160-12B7F5?logo=tencentqq&logoColor=white)](https://qm.qq.com/q/lnCUkVjTpu) [![wakatime](https://wakatime.com/badge/user/36a51c62-bf3b-4b81-9993-0e5b0e7ed309/project/efb3bd00-20c2-40de-98b6-e2f4a24bc120.svg)](https://wakatime.com/badge/user/36a51c62-bf3b-4b81-9993-0e5b0e7ed309/project/efb3bd00-20c2-40de-98b6-e2f4a24bc120)
+[![QQ群](https://img.shields.io/badge/QQ群-556984160-12B7F5?logo=tencentqq&logoColor=white)](https://qm.qq.com/q/lnCUkVjTpu) [![wakatime](https://wakatime.com/badge/user/36a51c62-bf3b-4b81-9993-0e5b0e7ed309/project/efb3bd00-20c2-40de-98b6-e2f4a24bc120.svg)](https://wakatime.com/badge/user/36a51c62-bf3b-4b81-9993-0e5b0e7ed309/project/efb3bd00-20c2-40de-98b6-e2f4a24bc120)
 
-Development time tracked since v0.9.0
+开发时间统计自 v0.9.0 版本起
 
-<p align="center">English|<a href="./README.zh_CN.md">中文</a>|<a href="./README.zh_TW.md">繁體中文</a>|<a href="./README.ja_JP.md">日本語</a></p>
+<p align="center"><a href="./README.en_US.md">English</a>|中文|<a href="./README.zh_TW.md">繁體中文</a>|<a href="./README.ja_JP.md">日本語</a></p>
 
-<h5>A lightweight Galgame / Visual Novel manager, under development...</h5>
+<h5>一个轻量级的 Galgame / 视觉小说管理工具，正在开发中...</h5>
 
-The `Reina` in the name is the character <a href="https://vndb.org/c64303"><b>妃 玲奈(Kisaki Reina)</b></a> from game <a href="https://vndb.org/v21852"><b>金色ラブリッチェ(Kin'iro Loveriche)</b></a>
+名称中的 `Reina` 来源于游戏 <a href="https://vndb.org/v21852"><b>金色ラブリッチェ(Kin'iro Loveriche)</b></a> 中的角色 <a href="https://vndb.org/c64303"><b>妃 玲奈(Kisaki Reina)</b></a>
 
 </div>
 
-## Stacks
+## Linux 分支注释
+
+本分支为适配的linux分支，完整功能参考release的变更日志，下列文档可能不准确，仅供参考：
+
+- [x] 启动管理功能依赖于`systemd`(version>=211)，即[org.freedesktop.systemd1 — The D-Bus interface of systemd](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.systemd1.html)接口。
+      使用可配置的启动脚本启动游戏，默认为`wine`（推荐使用[umu-launcher](https://github.com/Open-Wine-Components/umu-launcher)结合（各版本）[Proton](https://github.com/ValveSoftware/Proton)）
+- [x] 使用xcb监控x11（含xwaylnad）启动的游戏的窗口，包括聚焦时间
+- [x] 设置中的开机自启，请确保桌面环境支持[XDG Autostart specification](https://specifications.freedesktop.org/autostart/latest/)
+- [x] 桌面托盘tray
+- [?] wayland下的游戏窗口和聚焦监控
+
+  现在支持`KDE`及`niri`下的窗口聚焦监控。
+
+合并前请自行构建或参见如下：
+
+### Debian Ubuntu RedHat
+
+参考[release](https://github.com/wind-mask/ReinaManager/releases/)中的`deb`和`rpm`构建
+
+### 一般Linux
+
+⚠️!注意：AppImage的原生wayland可能不可用，必须有X兼容环境（如xwayland）
+
+参考[release](https://github.com/wind-mask/ReinaManager/releases/)中的`AppImage`构建
+
+## 技术栈
 
 - Tauri 2
 
@@ -41,74 +66,76 @@ The `Reina` in the name is the character <a href="https://vndb.org/c64303"><b>�
 
 - SeaORM
 
-## Features
+## 功能特性
 
-- 🌐 **Multi-source Data Integration** - Seamlessly fetch, merge and display game metadata from multiple source APIs
-- 🔍 **Powerful Search** - Quickly search games by titles, aliases, custom names, and other information
-- 🗂️ **Filter and Sort** - Filter and sort games across multiple dimensions, such as source, status, tags, and more
-- 📚 **Collection Management** - Organize your game library with groups and categories, with support for drag and drop sorting
-- 🎮 **Play Time Tracking** - Automatic gameplay session recording with detailed play time statistics and history
-- 🎨 **Customization** - Customize game covers, names, descriptions, tags, and other information to build your own game library
-- 🔄 **Batch Operations** - Support bulk import, add and update game metadata from APIs
-- 🌍 **Multi-language Support** - Complete i18n support, including Simplified Chinese, Traditional Chinese, English, Japanese, and more
-- 🔒 **NSFW Filter** - Hide or cover NSFW content with a simple toggle
-- 💾 **Savedata Backup** - Support manual and automatic backup of game savedata
-- 🛠️ **Tool Integration** - Launch games with Locale Emulator locale switching and Magpie upscaling integration
-- 🔄 **Cloud Collection Sync** - Import collections from cloud platforms and sync game status, ratings, and reviews
+- 🌐 **多源数据整合** - 无缝获取合并展示多源 API 的游戏元数据
+- 🔍 **强大的搜索** - 通过游戏标题、别名、自定义名称及其他信息快速搜索游戏
+- 🗂️ **筛选排序** - 对游戏进行多维度的筛选和排序，如按来源、状态、标签等
+- 📚 **收藏管理** - 通过分组和分类组织游戏库，并支持拖拽排序
+- 🎮 **游戏时长追踪** - 自动记录游戏会话，提供详细的游玩时间统计和历史记录
+- 🎨 **个性化定制** - 支持自定义游戏封面、名称、简介、标签等信息，打造专属游戏库
+- 🔄 **批量操作** - 支持从 API 批量导入、添加和更新游戏元数据
+- 🌍 **多语言支持** - 提供完整的国际化支持，包含简体中文、繁体中文、英文、日文等语言
+- 🔒 **NSFW 过滤** - 通过简单的开关隐藏或遮盖 NSFW 内容
+- 💾 **存档备份** - 支持手动和自动备份游戏存档
+- 🛠️ **工具集成** - 启动游戏可联动 Locale Emulator 转区和 Magpie 放大
+- 🔄 **云端收藏同步** - 支持从云端平台导入收藏，并同步游戏状态、评分和评价
 
-## Screenshots
+## 截图
 
-![Home](screenshots/home.png)
-![Library](screenshots/library.png)
-![Detail](screenshots/detail.png)
-![Stats](screenshots/stats.png)
-![Collection](screenshots/collection.png)
-![Statistics Overview](screenshots/statistics.png)
+![主页](screenshots/home.png)
+![游戏库](screenshots/library.png)
+![详情页](screenshots/detail.png)
+![统计](screenshots/stats.png)
+![收藏](screenshots/collection.png)
+![统计总览](screenshots/statistics.png)
 
-For more, you can download the latest Release Version: [Download](https://github.com/huoshen80/ReinaManager/releases)
+更多内容，你可以下载最新的发布版本：[下载](https://github.com/huoshen80/ReinaManager/releases)
 
-## Migrate from Other Managers
+## 从其他管理器迁移
 
-[reina_migrator](https://github.com/huoshen80/reina_migrator) can migrate game libraries, play records, and other data from other managers to ReinaManager. Currently supported:
+[reina_migrator](https://github.com/huoshen80/reina_migrator) 可将其他管理器的游戏库、游玩记录等数据迁移到 ReinaManager，目前支持：
 
 - **WhiteCloud v0.4.0**
-- **Playnite 10** (requires the [Reina Exporter](https://github.com/huoshen80/Reina-Playnite-Exporter) plugin)
+- **Playnite 10**（需使用 [Reina Exporter](https://github.com/huoshen80/Reina-Playnite-Exporter) 插件）
 
-## Development and Contributions
+## 开发与贡献
 
-Issues, suggestions, and pull requests are welcome. Before development, read the [project documentation](docs/README.md) for module boundaries and development conventions.
+欢迎提交问题、建议和 Pull Request。开发前请阅读[项目文档](docs/README.md)，了解模块边界与开发约定。
 
-### Run Locally
+### 本地运行
 
-Install [Node.js](https://nodejs.org/), [pnpm](https://pnpm.io/), [Rust](https://www.rust-lang.org/), and the Tauri build dependencies for your platform. Use the pnpm version specified by `packageManager` in `package.json`.
+准备好 [Node.js](https://nodejs.org/)、[pnpm](https://pnpm.io/)、[Rust](https://www.rust-lang.org/) 以及对应平台的 Tauri 构建依赖。pnpm 版本以 `package.json` 的 `packageManager` 为准。
 
-1. Clone the repository:
+1. 克隆仓库：
    ```bash
    git clone https://github.com/huoshen80/ReinaManager.git
    cd ReinaManager
    ```
-2. Install dependencies:
+2. 安装依赖：
    ```bash
    pnpm install
    ```
-3. Start development mode:
+3. 启动开发模式：
    ```bash
    pnpm tauri dev
    ```
-4. Build the application:
+4. 构建应用：
    ```bash
    pnpm tauri build
    ```
 
-## Sponsor
-If you find this project helpful and would like to support its development, you can consider sponsoring. Your support is greatly appreciated!
+## 赞助
+
+如果你觉得这个项目好用，并希望支持项目的开发，可以考虑赞助。非常感谢每个支持者！
+
 - [Sponsor link](https://huoshen80.top/233.html)
 
-## Acknowledgements
+## 感谢
 
 - **[Bangumi](https://bangumi.tv/)** - Bangumi 番组计划
 
-- **[VNDB](https://vndb.org/)** - the visual novel database
+- **[VNDB](https://vndb.org/)** - 视觉小说数据库
 
 - **[Ymgal](https://www.ymgal.games/)** - 月幕Galgame
 
@@ -116,19 +143,19 @@ If you find this project helpful and would like to support its development, you 
 
 - **[Hikarinagi](https://www.hikarinagi.org/)** - 你和同好的ACGN社区
 
-- **[Shionlib](https://shionlib.com/)** - A Visual Novel/Galgame Archive
+- **[Shionlib](https://shionlib.com/)** - 免费、开源、零门槛的 视觉小说/Galgame 档案库
 
-Special thanks to these platforms for providing public APIs, data, and resources!
+特别感谢这些平台提供的公共 API 和数据以及资源！
 
-- **[7-Zip](https://www.7-zip.org/)** - provides the official command-line tool bundled on Windows to extract downloaded game archives.
+- **[7-Zip](https://www.7-zip.org/)** - Windows 版内置其官方命令行工具，用于解压下载的游戏压缩包。
 
-- **[7-Zip ZS (7-Zip-zstd)](https://github.com/mcmilk/7-Zip-zstd)** - provides the Zstd codec plugin bundled with 7-Zip on Windows and the command-line tool used on Linux x64/arm64.
+- **[7-Zip ZS (7-Zip-zstd)](https://github.com/mcmilk/7-Zip-zstd)** - 提供 Windows 版搭配 7-Zip 使用的 Zstd 插件，以及 Linux x64/arm64 版使用的命令行工具。
 
-## License
+## 许可证
 
-This project is licensed under the [AGPL-3.0 license](https://github.com/huoshen80/ReinaManager#AGPL-3.0-1-ov-file)
+本项目采用 [AGPL-3.0 许可证](https://github.com/huoshen80/ReinaManager#AGPL-3.0-1-ov-file)
 
-## Star History
+## Star 历史
 
 <a href="https://www.star-history.com/?repos=huoshen80%2FReinaManager&type=date&legend=top-left">
  <picture>

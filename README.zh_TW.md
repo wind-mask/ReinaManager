@@ -13,7 +13,7 @@
 
 開發時間統計自 v0.9.0 版本起
 
-<p align="center"><a href="./README.md">English</a>|<a href="./README.zh_CN.md">中文</a>|繁體中文|<a href="./README.ja_JP.md">日本語</a></p>
+<p align="center"><a href="./README.en_US.md">English</a>|<a href="./README.zh_CN.md">中文</a>|繁體中文|<a href="./README.ja_JP.md">日本語</a></p>
 
 <h5>一個輕量級的 Galgame / 視覺小說管理工具，正在開發中...</h5>
 
@@ -101,7 +101,9 @@
    ```
 
 ## 贊助
+
 如果你覺得這個專案好用，並希望支持項目的開發，可以考慮贊助。非常感謝每個支持者！
+
 - [Sponsor link](https://huoshen80.top/233.html)
 
 ## 感謝

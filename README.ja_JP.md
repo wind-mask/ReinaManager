@@ -13,7 +13,7 @@
 
 開発時間の記録は v0.9.0 から開始
 
-<p align="center"><a href="./README.md">English</a>|<a href="./README.zh_CN.md">中文</a>|<a href="./README.zh_TW.md">繁體中文</a>|日本語</p>
+<p align="center"><a href="./README.en_US.md">English</a>|<a href="./README.zh_CN.md">中文</a>|<a href="./README.zh_TW.md">繁體中文</a>|日本語</p>
 
 <h5>軽量なギャルゲー・ビジュアルノベル管理ツール、開発中...</h5>
 
@@ -101,7 +101,9 @@ Issue、提案、プルリクエストを歓迎します。開発前に[プロ�
    ```
 
 ## 支援する
+
 もしこのプロジェクトが役立つと感じ、継続的な開発を支援したい場合は、ご支援を検討いただければ幸いです。皆様の応援が大きな励みになります！
+
 - [Sponsor link](https://huoshen80.top/233.html)
 
 ## 謝辞
